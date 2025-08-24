@@ -1,9 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Cucumber" time="29.912" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-08-02T21:18:12.716167Z">
-<testcase classname="Login functionality with data from Excel" name="User should be able to login using data from Excel" time="29.78">
+<testsuite name="Cucumber" time="90.36" tests="9" skipped="0" failures="1" errors="0" timestamp="2025-08-24T07:47:25.327131700Z">
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with single user" time="3.964">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter username and password.......................................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with multiple users - #1.1" time="3.724">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "standard_user" and "secret_sauce"......................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with multiple users - #1.2" time="6.278">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "problem_user" and "secret_sauce".......................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with multiple users - #1.3" time="9.385">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "performance_glitch_user" and "secret_sauce"............passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with multiple users - #1.4" time="7.107">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "error_user" and "secret_sauce".........................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should work with multiple users - #1.5" time="7.789">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "visual_user" and "secret_sauce"........................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="To check the login functionality working fine" name="Checking login functionality should not work with this user - #1.1" time="31.521">
+<failure type="java.lang.AssertionError" message="expected [false] but found [true]">
+<![CDATA[java.lang.AssertionError: expected [false] but found [true]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertFalse(Assert.java:79)
+	at org.testng.Assert.assertFalse(Assert.java:89)
+	at stepdefinitions.Login.user_should_not_navigate_to_home_page(Login.java:79)
+	at ✽.User login will fail takes screenshot(file:///D:/Ideaprojects/MyProjects/POMJavaSeleniumCucumberCrossBrowser/src/main/resources/features/login.feature:33)
+]]>
+</failure>
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User enter the "locked_out_user" and "secret_sauce"....................passed
+And User click on login button..............................................passed
+Then User login will fail takes screenshot..................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Login functionality with data from Excel" name="User should be able to login using data from Excel" time="16.454">
 <system-out><![CDATA[
 Given User reads login data from Excel and logs in..........................passed
 ]]></system-out>
 </testcase>
+<testcase classname="Login functionality with data from Excel" name="Validate login functionality with data table" time="3.757">
+<system-out><![CDATA[
+Given User navigate to login page...........................................passed
+When User has entered credentials...........................................passed
+And User click on login button..............................................passed
+Then User should navigate to Home page......................................passed
+]]></system-out>
+</testcase>
 </testsuite>
-

@@ -3,8 +3,10 @@ package stepdefinitions;
 import basepackage.BaseClass;
 import basepackage.Homepage;
 import basepackage.Loginpage;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import utility.ConfigPropertiesReader;
@@ -13,8 +15,10 @@ import utility.LoggerHelper;
 import utility.WaitClass;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.Assert.assertTrue;
+import static org.testng.Assert.assertFalse;
 
 public class Login {
 
@@ -72,8 +76,17 @@ public class Login {
     public void user_should_not_navigate_to_home_page() {
         log.warn("Verifying failed login attempt");
         wait.implicitWait();
-        assertTrue(!homepage.verifyShoppingCartLink());
+        assertFalse(!homepage.verifyShoppingCartLink());
         log.warn("Login failed - Home page not loaded");
+    }
+
+    //Data Table
+    @When("User has entered credentials")
+    public void enterCredentials(DataTable table)
+    {
+        List<Map<String,String>>  credentials = table.asMaps(String.class, String.class);
+        driver.findElement(By.xpath("//input[@id='user-name']")).sendKeys(credentials.get(0).get("userName"));
+        driver.findElement(By.xpath("//input[@id='password']")).sendKeys(credentials.get(0).get("password"));
     }
 
     @Given("User reads login data from Excel and logs in")

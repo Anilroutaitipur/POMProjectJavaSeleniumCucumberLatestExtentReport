@@ -1,1 +1,11 @@
+basepackage\Homepage.class
+utility\ScreenshotUtil.class
+utility\JSONReader.class
+basepackage\Loginpage.class
+utility\WaitClass.class
+utility\ExtentReportManager.class
+utility\LoggerHelper.class
+utility\RestAPIUtils.class
+utility\ExcelReader.class
+utility\ConfigPropertiesReader.class
 basepackage\BaseClass.class
